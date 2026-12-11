@@ -1,0 +1,41 @@
+{
+  "manifest_version": 3,
+  "name": "Nuxt-XRay",
+  "version": "1.0.0",
+  "description": "Inspect and interact with production-built Vue 3 / Nuxt applications from Chrome DevTools. No source maps or dev mode required.",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Vue/Nuxt Runtime Inspector (open DevTools)",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "minimum_chrome_version": "110",
+  "devtools_page": "devtools.html",
+  "permissions": [
+    "storage",
+    "debugger"
+  ],
+  "web_accessible_resources": [],
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "optional_permissions": [
+    "cookies"
+  ],
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'; worker-src 'self'"
+  }
+}

@@ -1,0 +1,151 @@
+<script setup lang="ts">
+import Button from 'primevue/button';
+import InputText from 'primevue/inputtext';
+import MultiSelect from 'primevue/multiselect';
+import Select from 'primevue/select';
+import Tab from 'primevue/tab';
+import TabList from 'primevue/tablist';
+import Tabs from 'primevue/tabs';
+import ToggleSwitch from 'primevue/toggleswitch';
+import { computed, inject, ref } from 'vue';
+import GtmConsent from '../gtm/components/GtmConsent.vue';
+import GtmContainers from '../gtm/components/GtmContainers.vue';
+import GtmTimeline from '../gtm/components/GtmTimeline.vue';
+import OptionsToggle from '../components/OptionsToggle.vue';
+import OptionsRegion from '../components/OptionsRegion.vue';
+import Reveal from '../motion/Reveal.vue';
+import { ROW_TYPES, type RowType } from '../gtm/model';
+import { VENDORS } from '../gtm/requests';
+import { GTM_VIEWS, type GtmView } from '../gtm/store';
+import { gtmKey } from '../viewerContext';
+import { vSwap } from '../motion/directives';
+
+const store = inject(gtmKey)!;
+const { state, counts, activeFilters } = store;
+
+type Section = 'filters' | 'capture' | 'export';
+/** One specialist section open at a time keeps the event list as tall as possible. */
+const openSection = ref<Section | null>(null);
+const sectionOpen = (id: Section) => computed({
+  get: () => openSection.value === id,
+  set: (v: boolean) => (openSection.value = v ? id : openSection.value === id ? null : openSection.value),
+});
+const filtersOpen = sectionOpen('filters');
+const captureOpen = sectionOpen('capture');
+const exportOpen = sectionOpen('export');
+const captureSummary = computed(() => [state.preserveLog && 'preserve log', state.layers.length && `+${state.layers.length} layer${state.layers.length === 1 ? '' : 's'}`].filter(Boolean).join(' · '));
+
+const visibleTypes = computed({
+  get: () => ROW_TYPES.map((t) => t.id).filter((id) => !state.hiddenTypes.includes(id)),
+  set: (v: RowType[]) => (state.hiddenTypes = ROW_TYPES.map((t) => t.id).filter((id) => !v.includes(id))),
+});
+const vendorOptions = [{ id: 'all', label: 'All vendors' }, ...Object.entries(VENDORS).map(([id, label]) => ({ id, label }))];
+
+const layerText = ref(state.layers.join(', '));
+const layerNote = ref('');
+async function applyLayers() {
+  const invalid = await store.setLayers(layerText.value);
+  layerText.value = state.layers.join(', ');
+  layerNote.value = invalid.length ? `Ignored invalid names: ${invalid.join(', ')}` : '';
+}
+
+function selectView(v: string | number) {
+  const view = GTM_VIEWS.find((x) => x.id === v);
+  if (view) state.view = view.id as GtmView;
+}
+</script>
+
+<template>
+  <Tabs class="diag-panel gtm-panel" :value="state.view" @update:value="selectView">
+    <div class="diag-toolbar" role="toolbar" aria-label="GTM tracking inspector">
+      <InputText v-model="state.search" size="small" type="search" placeholder="Search events, vendors, parameters" aria-label="Search" class="gtm-search" />
+      <Button
+        size="small"
+        severity="secondary"
+        :icon="state.paused ? 'pi pi-play' : 'pi pi-pause'"
+        :label="state.paused ? `Resume${state.pending ? ` (${state.pending})` : ''}` : 'Pause'"
+        :title="state.paused ? 'Show the activity collected while paused' : 'Freeze the list. Capture continues; new activity appears when you resume.'"
+        :aria-pressed="state.paused"
+        @click="state.paused ? store.resume() : store.pause()"
+      />
+      <Button size="small" severity="secondary" icon="pi pi-trash" label="Clear" @click="store.clear()" />
+      <OptionsToggle v-model:open="filtersOpen" controls="gtm-filters" label="Filters" icon="pi pi-filter" :summary="activeFilters ? `${activeFilters} active` : ''" />
+      <OptionsToggle v-model:open="captureOpen" controls="gtm-capture" label="Capture options" icon="pi pi-sliders-h" :summary="captureSummary" />
+      <OptionsToggle v-model:open="exportOpen" controls="gtm-export" label="Export" icon="pi pi-download" />
+    </div>
+
+    <OptionsRegion id="gtm-filters" v-model:open="filtersOpen" label="Filters">
+      <label class="option">
+        <span class="option-label">Row types</span>
+        <MultiSelect
+          v-model="visibleTypes"
+          :options="ROW_TYPES"
+          option-label="label"
+          option-value="id"
+          :max-selected-labels="0"
+          selected-items-label="{0} types shown"
+          aria-label="Row types"
+          size="small"
+        />
+      </label>
+      <label class="option">
+        <span class="option-label">Vendor</span>
+        <Select v-model="state.vendor" :options="vendorOptions" option-label="label" option-value="id" aria-label="Vendor" size="small" />
+      </label>
+      <div class="option">
+        <label class="check">
+          <ToggleSwitch v-model="state.hideInternal" aria-label="Hide gtm.* events" />
+          <span class="option-label">Hide gtm.*</span>
+        </label>
+        <span class="hint">Hides events generated by GTM itself (gtm.js, gtm.dom, gtm.load, gtm.click…).</span>
+      </div>
+      <div class="option">
+        <Button size="small" severity="secondary" label="Clear filters" :disabled="!activeFilters && !state.search" @click="store.clearFilters()" />
+      </div>
+    </OptionsRegion>
+    <OptionsRegion id="gtm-capture" v-model:open="captureOpen" label="Capture options">
+      <div class="option">
+        <label class="check">
+          <ToggleSwitch :model-value="state.preserveLog" aria-label="Preserve log" @update:model-value="store.setPreserveLog($event)" />
+          <span class="option-label">Preserve log</span>
+        </label>
+        <span class="hint">Keep the log when the page navigates (full page loads). Remembered.</span>
+      </div>
+      <label class="option">
+        <span class="option-label">Extra data layers</span>
+        <InputText v-model="layerText" size="small" placeholder="e.g. tealiumLayer" aria-label="Extra data layer names" @keydown.enter="applyLayers" @blur="applyLayers" />
+        <span class="hint">Hooked besides <code>dataLayer</code> and names announced by the GTM loader. Comma-separated.</span>
+        <span v-if="layerNote" class="warn" role="status">{{ layerNote }}</span>
+      </label>
+    </OptionsRegion>
+    <OptionsRegion id="gtm-export" v-model:open="exportOpen" label="Export">
+      <div class="option">
+        <span class="option-row">
+          <Button size="small" severity="secondary" icon="pi pi-download" label="JSON" aria-label="Export visible rows as JSON" @click="store.exportJson()" />
+          <Button size="small" severity="secondary" icon="pi pi-download" label="CSV" aria-label="Export visible rows as CSV" @click="store.exportCsv()" />
+        </span>
+        <span class="hint">Exports the {{ counts.shown }} visible row(s). URLs are reduced to origin + path and identifiers are masked.</span>
+      </div>
+    </OptionsRegion>
+
+    <div class="a11y-status gtm-status">
+      <span role="status">{{ counts.events }} events · {{ counts.requests }} requests · showing {{ counts.shown }}</span>
+      <span v-if="state.paused" class="warn">Display paused<span v-if="state.pending"> · {{ state.pending }} waiting</span></span>
+      <span v-if="state.dropped" class="warn" title="Events were evicted from the page buffer before they could be read">{{ state.dropped }} dropped</span>
+      <span v-if="state.trimmed" class="warn">{{ state.trimmed }} oldest trimmed</span>
+      <span class="spacer" />
+      <TabList aria-label="GTM views">
+        <Tab v-for="v in GTM_VIEWS" :key="v.id" :value="v.id">{{ v.label }}</Tab>
+      </TabList>
+    </div>
+
+    <div v-if="state.error" class="notice warn" role="alert">Could not read the page's tracking data: {{ state.error }}</div>
+    <Reveal kind="fade"><div v-if="state.toast" class="hint pad" role="status">{{ state.toast }}</div></Reveal>
+
+    <div v-swap="state.view" class="diag-body gtm-body">
+      <GtmTimeline v-if="state.view === 'timeline'" />
+      <GtmContainers v-else-if="state.view === 'containers'" />
+      <GtmConsent v-else />
+    </div>
+  </Tabs>
+</template>

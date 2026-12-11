@@ -1,0 +1,11 @@
+node_modules
+dist
+tests/fixtures/*/dist
+.idea
+.vscode/
+.fleet/
+.zed/
+.cursor/
+tests/fixtures/*/node_modules
+tests/fixtures/*/.nuxt
+tests/fixtures/*/.output

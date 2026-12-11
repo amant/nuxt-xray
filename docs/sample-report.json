@@ -1,0 +1,813 @@
+{
+  "meta": {
+    "tool": "Nuxt-XRay diagnostics",
+    "schema": 1,
+    "generatedAt": "2026-11-07T11:14:00.460Z",
+    "page": "http://127.0.0.1:63049/leaks",
+    "monitoredSeconds": 1,
+    "intervalMs": 1000,
+    "privacy": "Component state, props, storage values, cookie values, request bodies and headers are never collected. Query strings are removed.",
+    "deepInspection": true,
+    "instrumentation": false
+  },
+  "summary": {
+    "risk": "high",
+    "headline": "listener resize on Window (127.0.0.1:63049/_nuxt/kh7s1bVY.js:1): high risk (high confidence) - 1 independent signals over 4 cycles, including verified retention. Suspected leak: listener resize on Window (127.0.0.1:63049/_nuxt/kh7s1bVY.js:1) is retained after it should be released."
+  },
+  "metrics": [
+    {
+      "metric": "JS heap (current)",
+      "value": "4.47 MB",
+      "provenance": "measured",
+      "note": "Runtime.getHeapUsage"
+    },
+    {
+      "metric": "JS heap (min / max)",
+      "value": "4.47 MB / 4.47 MB",
+      "provenance": "measured"
+    },
+    {
+      "metric": "Main-thread busy %",
+      "value": "n/a",
+      "provenance": "unavailable",
+      "note": "Performance.getMetrics TaskDuration delta"
+    },
+    {
+      "metric": "Live component instances",
+      "value": "20",
+      "provenance": "measured"
+    },
+    {
+      "metric": "Attached DOM nodes",
+      "value": "117",
+      "provenance": "measured"
+    },
+    {
+      "metric": "Network requests",
+      "value": "0",
+      "provenance": "measured",
+      "note": "Since DevTools was opened / monitoring started"
+    },
+    {
+      "metric": "Transferred bytes",
+      "value": "0.00 MB",
+      "provenance": "unavailable",
+      "note": "0 requests without size"
+    },
+    {
+      "metric": "Footprint (largest component)",
+      "value": "n/a",
+      "provenance": "unavailable",
+      "note": "Heuristic owned-state size, not retained size"
+    }
+  ],
+  "series": {
+    "heap": {
+      "count": 1,
+      "gaps": 0,
+      "current": 4686248,
+      "min": 4686248,
+      "max": 4686248,
+      "avg": 4686248,
+      "slopePerSec": null,
+      "trend": null
+    },
+    "uaMemory": {
+      "count": 1,
+      "gaps": 1,
+      "current": null,
+      "min": null,
+      "max": null,
+      "avg": null,
+      "slopePerSec": null,
+      "trend": null
+    },
+    "attachedNodes": {
+      "count": 11,
+      "gaps": 0,
+      "current": 117,
+      "min": 117,
+      "max": 117,
+      "avg": 117,
+      "slopePerSec": 0,
+      "trend": "flat"
+    },
+    "nodesInMemory": {
+      "count": 1,
+      "gaps": 0,
+      "current": 143,
+      "min": 143,
+      "max": 143,
+      "avg": 143,
+      "slopePerSec": null,
+      "trend": null
+    },
+    "jsListeners": {
+      "count": 1,
+      "gaps": 0,
+      "current": 85,
+      "min": 85,
+      "max": 85,
+      "avg": 85,
+      "slopePerSec": null,
+      "trend": null
+    },
+    "cpuBusy": {
+      "count": 1,
+      "gaps": 1,
+      "current": null,
+      "min": null,
+      "max": null,
+      "avg": null,
+      "slopePerSec": null,
+      "trend": null
+    },
+    "longTaskMs": {
+      "count": 1,
+      "gaps": 0,
+      "current": 0,
+      "min": 0,
+      "max": 0,
+      "avg": 0,
+      "slopePerSec": null,
+      "trend": null
+    },
+    "instances": {
+      "count": 11,
+      "gaps": 0,
+      "current": 20,
+      "min": 20,
+      "max": 20,
+      "avg": 20,
+      "slopePerSec": 0,
+      "trend": "flat"
+    },
+    "reqPerSec": {
+      "count": 1,
+      "gaps": 0,
+      "current": 0,
+      "min": 0,
+      "max": 0,
+      "avg": 0,
+      "slopePerSec": null,
+      "trend": null
+    },
+    "netBytesPerSec": {
+      "count": 1,
+      "gaps": 0,
+      "current": 0,
+      "min": 0,
+      "max": 0,
+      "avg": 0,
+      "slopePerSec": null,
+      "trend": null
+    }
+  },
+  "capabilities": {
+    "performanceMemory": true,
+    "measureUserAgentMemory": false,
+    "crossOriginIsolated": false,
+    "longTasks": true,
+    "longAnimationFrames": true,
+    "resourceTiming": true,
+    "navigationApi": true,
+    "weakRef": true,
+    "storageEstimate": true,
+    "isTopFrame": true,
+    "instrumentation": true,
+    "vue": {
+      "detected": true,
+      "apps": 1,
+      "version": "3.5.45",
+      "nuxt": true,
+      "ssrHydrated": true,
+      "instancesAccessible": true,
+      "discoveredVia": [
+        "__vue_app__",
+        "_vnode"
+      ]
+    }
+  },
+  "investigation": {
+    "cycles": 4,
+    "gcVerified": true,
+    "findings": [
+      {
+        "subject": "listener resize on Window (127.0.0.1:63049/_nuxt/kh7s1bVY.js:1)",
+        "scope": "instrumentation",
+        "risk": "high",
+        "confidence": "high",
+        "signals": [
+          {
+            "id": "L",
+            "title": "Listeners, timers or observers not released",
+            "evidence": "listener resize on Window (127.0.0.1:63049/_nuxt/kh7s1bVY.js:1): live 0 → 1 → 2 → 3 → 4 (registered 0 → 1 → 2 → 3 → 4). Registrations outpace removals every cycle.",
+            "strong": true
+          }
+        ],
+        "summary": "1 independent signals over 4 cycles, including verified retention. Suspected leak: listener resize on Window (127.0.0.1:63049/_nuxt/kh7s1bVY.js:1) is retained after it should be released.",
+        "trace": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "plateau": false,
+        "nextSteps": [
+          "Take a heap snapshot before and after the cycles and compare them to see the retaining path.",
+          "Remove the registration when the owning component unmounts (removeEventListener, clearInterval, observer.disconnect).",
+          "A retained object is not necessarily a leak: intentional caches and keep-alive will look similar."
+        ]
+      },
+      {
+        "subject": "listener keydown on Window (127.0.0.1:63049/_nuxt/kh7s1bVY.js:1)",
+        "scope": "instrumentation",
+        "risk": "high",
+        "confidence": "high",
+        "signals": [
+          {
+            "id": "L",
+            "title": "Listeners, timers or observers not released",
+            "evidence": "listener keydown on Window (127.0.0.1:63049/_nuxt/kh7s1bVY.js:1): live 0 → 1 → 2 → 3 → 4 (registered 0 → 1 → 2 → 3 → 4). Registrations outpace removals every cycle.",
+            "strong": true
+          }
+        ],
+        "summary": "1 independent signals over 4 cycles, including verified retention. Suspected leak: listener keydown on Window (127.0.0.1:63049/_nuxt/kh7s1bVY.js:1) is retained after it should be released.",
+        "trace": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "plateau": false,
+        "nextSteps": [
+          "Take a heap snapshot before and after the cycles and compare them to see the retaining path.",
+          "Remove the registration when the owning component unmounts (removeEventListener, clearInterval, observer.disconnect).",
+          "A retained object is not necessarily a leak: intentional caches and keep-alive will look similar."
+        ]
+      },
+      {
+        "subject": "Page (no single component identified)",
+        "scope": "page",
+        "risk": "medium",
+        "confidence": "high",
+        "signals": [
+          {
+            "id": "A",
+            "title": "Heap growth across cycles",
+            "evidence": "JS heap after GC: 3.70 MB → 3.91 MB → 4.02 MB → 4.17 MB → 4.34 MB.",
+            "strong": true
+          }
+        ],
+        "summary": "Verified retention for the page, but only one signal supports it.",
+        "trace": [
+          3879952,
+          4103580,
+          4217596,
+          4376304,
+          4548052
+        ],
+        "plateau": false,
+        "nextSteps": [
+          "Take a heap snapshot before and after the cycles and compare them to see the retaining path.",
+          "A retained object is not necessarily a leak: intentional caches and keep-alive will look similar."
+        ]
+      }
+    ],
+    "overall": "high",
+    "notes": []
+  },
+  "observations": [
+    {
+      "index": 0,
+      "t": 1794050039599,
+      "heapBytes": 3879952,
+      "heapSource": "chrome.debugger Runtime.getHeapUsage",
+      "gcApplied": true,
+      "attachedNodes": 117,
+      "nodesInMemory": 130
+    },
+    {
+      "index": 1,
+      "t": 1794050039804,
+      "heapBytes": 4103580,
+      "heapSource": "chrome.debugger Runtime.getHeapUsage",
+      "gcApplied": true,
+      "attachedNodes": 117,
+      "nodesInMemory": 132
+    },
+    {
+      "index": 2,
+      "t": 1794050040025,
+      "heapBytes": 4217596,
+      "heapSource": "chrome.debugger Runtime.getHeapUsage",
+      "gcApplied": true,
+      "attachedNodes": 117,
+      "nodesInMemory": 132
+    },
+    {
+      "index": 3,
+      "t": 1794050040241,
+      "heapBytes": 4376304,
+      "heapSource": "chrome.debugger Runtime.getHeapUsage",
+      "gcApplied": true,
+      "attachedNodes": 117,
+      "nodesInMemory": 132
+    },
+    {
+      "index": 4,
+      "t": 1794050040456,
+      "heapBytes": 4548052,
+      "heapSource": "chrome.debugger Runtime.getHeapUsage",
+      "gcApplied": true,
+      "attachedNodes": 117,
+      "nodesInMemory": 132
+    }
+  ],
+  "gcProbe": {
+    "checked": 1,
+    "collected": 1,
+    "retained": 0,
+    "retainedByComponent": [],
+    "heapBefore": 5123988,
+    "heapAfter": 4461980
+  },
+  "components": [
+    {
+      "name": "NuxtLink",
+      "active": 4,
+      "observed": 4,
+      "lingering": 0,
+      "retainedAfterGc": 0,
+      "collected": 0,
+      "effects": 4,
+      "footprintBytes": null,
+      "footprintProvenance": null
+    },
+    {
+      "name": "RouterLink",
+      "active": 4,
+      "observed": 4,
+      "lingering": 0,
+      "retainedAfterGc": 0,
+      "collected": 0,
+      "effects": 4,
+      "footprintBytes": null,
+      "footprintProvenance": null
+    },
+    {
+      "name": "Anonymous#1",
+      "active": 1,
+      "observed": 1,
+      "lingering": 0,
+      "retainedAfterGc": 0,
+      "collected": 0,
+      "effects": 1,
+      "footprintBytes": null,
+      "footprintProvenance": null
+    },
+    {
+      "name": "AsyncComponentWrapper",
+      "active": 1,
+      "observed": 1,
+      "lingering": 0,
+      "retainedAfterGc": 0,
+      "collected": 0,
+      "effects": 1,
+      "footprintBytes": null,
+      "footprintProvenance": null
+    },
+    {
+      "name": "DefaultLayout",
+      "active": 1,
+      "observed": 1,
+      "lingering": 0,
+      "retainedAfterGc": 0,
+      "collected": 0,
+      "effects": 1,
+      "footprintBytes": null,
+      "footprintProvenance": null
+    },
+    {
+      "name": "LayoutLoader",
+      "active": 1,
+      "observed": 1,
+      "lingering": 0,
+      "retainedAfterGc": 0,
+      "collected": 0,
+      "effects": 1,
+      "footprintBytes": null,
+      "footprintProvenance": null
+    },
+    {
+      "name": "LeaksPage",
+      "active": 1,
+      "observed": 1,
+      "lingering": 0,
+      "retainedAfterGc": 0,
+      "collected": 0,
+      "effects": 1,
+      "footprintBytes": null,
+      "footprintProvenance": null
+    },
+    {
+      "name": "nuxt-root",
+      "active": 1,
+      "observed": 1,
+      "lingering": 0,
+      "retainedAfterGc": 0,
+      "collected": 0,
+      "effects": 1,
+      "footprintBytes": null,
+      "footprintProvenance": null
+    },
+    {
+      "name": "NuxtLayout",
+      "active": 1,
+      "observed": 1,
+      "lingering": 0,
+      "retainedAfterGc": 0,
+      "collected": 0,
+      "effects": 1,
+      "footprintBytes": null,
+      "footprintProvenance": null
+    },
+    {
+      "name": "NuxtLayoutProvider",
+      "active": 1,
+      "observed": 1,
+      "lingering": 0,
+      "retainedAfterGc": 0,
+      "collected": 0,
+      "effects": 1,
+      "footprintBytes": null,
+      "footprintProvenance": null
+    },
+    {
+      "name": "NuxtPage",
+      "active": 1,
+      "observed": 1,
+      "lingering": 0,
+      "retainedAfterGc": 0,
+      "collected": 0,
+      "effects": 1,
+      "footprintBytes": null,
+      "footprintProvenance": null
+    },
+    {
+      "name": "RouteProvider",
+      "active": 1,
+      "observed": 1,
+      "lingering": 0,
+      "retainedAfterGc": 0,
+      "collected": 0,
+      "effects": 1,
+      "footprintBytes": null,
+      "footprintProvenance": null
+    },
+    {
+      "name": "RouterView",
+      "active": 1,
+      "observed": 1,
+      "lingering": 0,
+      "retainedAfterGc": 0,
+      "collected": 0,
+      "effects": 2,
+      "footprintBytes": null,
+      "footprintProvenance": null
+    },
+    {
+      "name": "ScenarioLab",
+      "active": 1,
+      "observed": 1,
+      "lingering": 0,
+      "retainedAfterGc": 0,
+      "collected": 0,
+      "effects": 1,
+      "footprintBytes": null,
+      "footprintProvenance": null
+    },
+    {
+      "name": "ListenerLeak",
+      "active": 0,
+      "observed": 4,
+      "lingering": 0,
+      "retainedAfterGc": 0,
+      "collected": 4,
+      "effects": 0,
+      "footprintBytes": null,
+      "footprintProvenance": null
+    }
+  ],
+  "snapshots": [],
+  "comparisons": [],
+  "network": {
+    "count": 0,
+    "failed": 0,
+    "transferBytes": 0,
+    "unknownSize": 0,
+    "byType": [],
+    "byHost": [],
+    "slowest": [],
+    "largest": [],
+    "failures": [],
+    "duplicates": [],
+    "maxConcurrent": 0,
+    "avgRequestsPerSec": null,
+    "cachedCount": 0,
+    "thirdPartyCount": 0,
+    "thirdPartyBytes": 0,
+    "spanMs": 0
+  },
+  "requests": null,
+  "resources": null,
+  "storage": null,
+  "cookies": null,
+  "instrumentation": {
+    "installedAt": 1794050039409,
+    "totalRegistered": 25,
+    "totalRemoved": 2,
+    "live": 23,
+    "rows": [
+      {
+        "kind": "listener",
+        "type": "visibilitychange",
+        "target": "HTMLDocument",
+        "site": "127.0.0.1:63049/_nuxt/eqcN4u2v.js:2",
+        "registered": 2,
+        "removed": 0,
+        "live": 2
+      },
+      {
+        "kind": "observer",
+        "type": "MutationObserver",
+        "target": "",
+        "site": "",
+        "registered": 2,
+        "removed": 0,
+        "live": 2
+      },
+      {
+        "kind": "listener",
+        "type": "click",
+        "target": "Window",
+        "site": "",
+        "registered": 2,
+        "removed": 0,
+        "live": 2
+      },
+      {
+        "kind": "listener",
+        "type": "vite:preloadError",
+        "target": "Window",
+        "site": "127.0.0.1:63049/_nuxt/XYl6SbN7.js:3",
+        "registered": 1,
+        "removed": 0,
+        "live": 1
+      },
+      {
+        "kind": "listener",
+        "type": "popstate",
+        "target": "Window",
+        "site": "127.0.0.1:63049/_nuxt/eqcN4u2v.js:2",
+        "registered": 1,
+        "removed": 0,
+        "live": 1
+      },
+      {
+        "kind": "listener",
+        "type": "pagehide",
+        "target": "Window",
+        "site": "127.0.0.1:63049/_nuxt/eqcN4u2v.js:2",
+        "registered": 1,
+        "removed": 0,
+        "live": 1
+      },
+      {
+        "kind": "listener",
+        "type": "change",
+        "target": "NetworkInformation",
+        "site": "127.0.0.1:63049/_nuxt/eqcN4u2v.js:2",
+        "registered": 1,
+        "removed": 0,
+        "live": 1
+      },
+      {
+        "kind": "listener",
+        "type": "__playwright_global_listeners_check__",
+        "target": "Window",
+        "site": "",
+        "registered": 1,
+        "removed": 0,
+        "live": 1
+      },
+      {
+        "kind": "listener",
+        "type": "mousemove",
+        "target": "Window",
+        "site": "",
+        "registered": 1,
+        "removed": 0,
+        "live": 1
+      },
+      {
+        "kind": "listener",
+        "type": "pointerdown",
+        "target": "Window",
+        "site": "",
+        "registered": 1,
+        "removed": 0,
+        "live": 1
+      },
+      {
+        "kind": "listener",
+        "type": "pointerup",
+        "target": "Window",
+        "site": "",
+        "registered": 1,
+        "removed": 0,
+        "live": 1
+      },
+      {
+        "kind": "listener",
+        "type": "touchstart",
+        "target": "Window",
+        "site": "",
+        "registered": 1,
+        "removed": 0,
+        "live": 1
+      },
+      {
+        "kind": "listener",
+        "type": "touchend",
+        "target": "Window",
+        "site": "",
+        "registered": 1,
+        "removed": 0,
+        "live": 1
+      },
+      {
+        "kind": "listener",
+        "type": "touchcancel",
+        "target": "Window",
+        "site": "",
+        "registered": 1,
+        "removed": 0,
+        "live": 1
+      },
+      {
+        "kind": "listener",
+        "type": "mousedown",
+        "target": "Window",
+        "site": "",
+        "registered": 1,
+        "removed": 0,
+        "live": 1
+      },
+      {
+        "kind": "listener",
+        "type": "mouseup",
+        "target": "Window",
+        "site": "",
+        "registered": 1,
+        "removed": 0,
+        "live": 1
+      },
+      {
+        "kind": "listener",
+        "type": "auxclick",
+        "target": "Window",
+        "site": "",
+        "registered": 1,
+        "removed": 0,
+        "live": 1
+      },
+      {
+        "kind": "listener",
+        "type": "dblclick",
+        "target": "Window",
+        "site": "",
+        "registered": 1,
+        "removed": 0,
+        "live": 1
+      },
+      {
+        "kind": "listener",
+        "type": "contextmenu",
+        "target": "Window",
+        "site": "",
+        "registered": 1,
+        "removed": 0,
+        "live": 1
+      },
+      {
+        "kind": "listener",
+        "type": "navigatesuccess",
+        "target": "Navigation",
+        "site": "",
+        "registered": 1,
+        "removed": 0,
+        "live": 1
+      },
+      {
+        "kind": "observer",
+        "type": "IntersectionObserver",
+        "target": "",
+        "site": "127.0.0.1:63049/_nuxt/eqcN4u2v.js:2",
+        "registered": 2,
+        "removed": 2,
+        "live": 0
+      }
+    ],
+    "truncated": false
+  },
+  "timeline": [
+    {
+      "t": "2026-11-07T11:13:59.464Z",
+      "kind": "marker",
+      "label": "Deep inspection enabled (chrome.debugger attached)"
+    },
+    {
+      "t": "2026-11-07T11:13:59.476Z",
+      "kind": "marker",
+      "label": "Monitoring started"
+    },
+    {
+      "t": "2026-11-07T11:13:59.477Z",
+      "kind": "navigation",
+      "label": "Route → /leaks",
+      "detail": "/leaks"
+    },
+    {
+      "t": "2026-11-07T11:13:59.597Z",
+      "kind": "marker",
+      "label": "Garbage collection requested",
+      "detail": "0 of 0 unmounted instances still reachable"
+    },
+    {
+      "t": "2026-11-07T11:13:59.599Z",
+      "kind": "marker",
+      "label": "Baseline recorded",
+      "value": 0
+    },
+    {
+      "t": "2026-11-07T11:13:59.802Z",
+      "kind": "marker",
+      "label": "Garbage collection requested",
+      "detail": "0 of 1 unmounted instances still reachable"
+    },
+    {
+      "t": "2026-11-07T11:13:59.804Z",
+      "kind": "marker",
+      "label": "Cycle 1 recorded",
+      "value": 1
+    },
+    {
+      "t": "2026-11-07T11:14:00.023Z",
+      "kind": "marker",
+      "label": "Garbage collection requested",
+      "detail": "0 of 1 unmounted instances still reachable"
+    },
+    {
+      "t": "2026-11-07T11:14:00.026Z",
+      "kind": "marker",
+      "label": "Cycle 2 recorded",
+      "value": 2
+    },
+    {
+      "t": "2026-11-07T11:14:00.239Z",
+      "kind": "marker",
+      "label": "Garbage collection requested",
+      "detail": "0 of 1 unmounted instances still reachable"
+    },
+    {
+      "t": "2026-11-07T11:14:00.241Z",
+      "kind": "marker",
+      "label": "Cycle 3 recorded",
+      "value": 3
+    },
+    {
+      "t": "2026-11-07T11:14:00.453Z",
+      "kind": "marker",
+      "label": "Garbage collection requested",
+      "detail": "0 of 1 unmounted instances still reachable"
+    },
+    {
+      "t": "2026-11-07T11:14:00.456Z",
+      "kind": "marker",
+      "label": "Cycle 4 recorded",
+      "value": 4
+    }
+  ],
+  "limitations": [
+    "JavaScript heap is the V8 heap of the main frame; GPU, native, worker and cross-origin-frame memory are not included.",
+    "Per-component memory is an estimate of the JavaScript state a component owns (props, attrs, setup state). It is not retained size; use a heap snapshot for retained sizes.",
+    "CPU is not measured as utilisation. \"Main-thread busy\" comes from Chrome task time (deep inspection) or from long tasks above 50 ms (proxy).",
+    "Component lifecycle before monitoring started is unavailable; first-seen instances are labelled \"preexisting\".",
+    "Vue internals are accessed read-only through the same properties Vue DevTools uses and may change between Vue versions.",
+    "A retained object is not necessarily a leak: caches, keep-alive and pools look similar. Ratings are suspicions backed by the listed evidence.",
+    "Only the top frame is inspected. Iframes, shadow-root hosted apps and other tabs are not covered."
+  ]
+}
